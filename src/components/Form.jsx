@@ -36,6 +36,15 @@ function Form() {
     setEditMode(editMode ? false : true);
   };
 
+  if (!editMode) {
+    return (
+      <div>
+        <h1>{applicant.fullName}</h1>
+        <button onClick={handleClick}>Edit Form</button>
+      </div>
+    );
+  }
+
   return (
     <div>
       <form>
@@ -46,7 +55,7 @@ function Form() {
           handleChange={handleChange}
         />
       </form>
-      <button onClick={handleClick}>Submit</button>
+      <button onClick={handleClick}>Submit Form</button>
     </div>
   );
 }
