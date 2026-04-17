@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Input from "./Input.jsx";
+import Applicant from "./Applicant.jsx";
 
 function Form() {
   const [applicant, setApplicant] = useState({
@@ -37,12 +38,7 @@ function Form() {
   };
 
   if (!editMode) {
-    return (
-      <div>
-        <h1>{applicant.fullName}</h1>
-        <button onClick={handleClick}>Edit Form</button>
-      </div>
-    );
+    return <Applicant applicant={applicant} handleClick={handleClick} />;
   }
 
   return (
