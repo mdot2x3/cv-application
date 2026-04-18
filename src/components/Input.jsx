@@ -1,8 +1,8 @@
-function Input({ label, name, value, handleChange }) {
+function Input({ label, name, value, onChange }) {
   return (
     <label>
       {label}
-      <input type="text" name={name} value={value} onChange={handleChange} />
+      <input type="text" name={name} value={value} onChange={onChange} />
     </label>
   );
 }

@@ -38,7 +38,7 @@ function Form() {
     setEditMode(editMode ? false : true);
   };
 
-  // updates state
+  // updates state to add new work entry inputs
   const addWork = () => {
     setApplicant((prev) => ({
       ...prev,
@@ -55,7 +55,7 @@ function Form() {
     }));
   };
 
-  // updates a specific work input entry
+  // processes input and updates state with new values for work
   const handleWorkChange = (id, e) => {
     const { name, value } = e.target;
     setApplicant((prev) => {
@@ -65,8 +65,19 @@ function Form() {
       return { ...prev, work: updatedWork };
     });
   };
+  // alternative syntax for handleWorkChange using implicit return (uses () and no return)
+  /*
+    setApplicant((prev) => (
+      {
+        ...prev,
+        work: prev.work.map((job) =>
+          job.id === id ? { ...job, [name]: value } : job
+        ),
+      }
+    ));
+*/
 
-  // deletes a specific work input entry
+  // deletes inputs of an added work entry
   const deleteWork = (id) => {
     setApplicant((prev) => ({
       ...prev,
@@ -74,7 +85,7 @@ function Form() {
     }));
   };
 
-  // updates state
+  // updates state to add new education entry inputs
   const addEducation = () => {
     setApplicant((prev) => ({
       ...prev,
@@ -85,6 +96,7 @@ function Form() {
     }));
   };
 
+  // processes input and updates state with new values for education
   const handleEducationChange = (id, e) => {
     const { name, value } = e.target;
     setApplicant((prev) => {
@@ -95,6 +107,7 @@ function Form() {
     });
   };
 
+  // deletes inputs of an added education entry
   const deleteEducation = (id) => {
     setApplicant((prev) => ({
       ...prev,
@@ -115,19 +128,19 @@ function Form() {
             label="Full Name"
             name="fullName"
             value={applicant.fullName}
-            handleChange={handleChange}
+            onChange={handleChange}
           />
           <Input
             label="Email"
             name="email"
             value={applicant.email}
-            handleChange={handleChange}
+            onChange={handleChange}
           />
           <Input
             label="Phone #"
             name="phone"
             value={applicant.phone}
-            handleChange={handleChange}
+            onChange={handleChange}
           />
         </section>
         <section className="work-section">
@@ -138,25 +151,25 @@ function Form() {
                 label="Company Name"
                 name="company"
                 value={job.company}
-                handleChange={(e) => handleWorkChange(job.id, e)}
+                onChange={(e) => handleWorkChange(job.id, e)}
               />
               <Input
                 label="Position"
                 name="position"
                 value={job.position}
-                handleChange={(e) => handleWorkChange(job.id, e)}
+                onChange={(e) => handleWorkChange(job.id, e)}
               />
               <Input
                 label="Responsibilities"
                 name="responsibilities"
                 value={job.responsibilities}
-                handleChange={(e) => handleWorkChange(job.id, e)}
+                onChange={(e) => handleWorkChange(job.id, e)}
               />
               <Input
                 label="Date Range"
                 name="workDate"
                 value={job.workDate}
-                handleChange={(e) => handleWorkChange(job.id, e)}
+                onChange={(e) => handleWorkChange(job.id, e)}
               />
               {/* add delete button to all but default first entry */}
               {idx !== 0 && (
@@ -181,19 +194,19 @@ function Form() {
                 label="School Name"
                 name="school"
                 value={edu.school}
-                handleChange={(e) => handleEducationChange(edu.id, e)}
+                onChange={(e) => handleEducationChange(edu.id, e)}
               />
               <Input
                 label="Area of Study"
                 name="study"
                 value={edu.study}
-                handleChange={(e) => handleEducationChange(edu.id, e)}
+                onChange={(e) => handleEducationChange(edu.id, e)}
               />
               <Input
                 label="Date Range"
                 name="schoolDate"
                 value={edu.schoolDate}
-                handleChange={(e) => handleEducationChange(edu.id, e)}
+                onChange={(e) => handleEducationChange(edu.id, e)}
               />
               {/* add delete button to all but default first entry */}
               {idx !== 0 && (
