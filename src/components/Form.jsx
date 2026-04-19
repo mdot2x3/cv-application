@@ -5,22 +5,23 @@ import Applicant from "./Applicant.jsx";
 function Form() {
   // initial state and storage for input values
   const [applicant, setApplicant] = useState({
-    fullName: "test fullname",
-    email: "test email",
-    phone: "test phone",
+    fullName: "",
+    email: "",
+    phone: "",
     work: [
       {
-        company: "test company",
-        position: "test position",
-        responsibilities: "test responsibilities",
-        workDate: "test date",
+        company: "",
+        position: "",
+        responsibilities: "",
+        workStartDate: "",
+        workEndDate: "",
       },
     ],
     education: [
       {
-        school: "test school",
-        study: "test study",
-        schoolDate: "test date",
+        school: "",
+        study: "",
+        schoolEndDate: "",
       },
     ],
   });
@@ -175,9 +176,15 @@ function Form() {
                 textarea
               />
               <Input
-                label="Date Range"
-                name="workDate"
-                value={job.workDate}
+                label="Start Date"
+                name="workStartDate"
+                value={job.workStartDate}
+                onChange={(e) => handleWorkChange(job.id, e)}
+              />
+              <Input
+                label="End Date"
+                name="workEndDate"
+                value={job.workEndDate}
                 onChange={(e) => handleWorkChange(job.id, e)}
               />
               {/* add delete button to all but default first entry */}
@@ -221,9 +228,9 @@ function Form() {
                 onChange={(e) => handleEducationChange(edu.id, e)}
               />
               <Input
-                label="Date Range"
-                name="schoolDate"
-                value={edu.schoolDate}
+                label="End Date"
+                name="schoolEndDate"
+                value={edu.schoolEndDate}
                 onChange={(e) => handleEducationChange(edu.id, e)}
               />
               {/* add delete button to all but default first entry */}

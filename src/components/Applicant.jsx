@@ -14,7 +14,9 @@ function Applicant({ applicant, handleClick }) {
           <div className="resume-entry" key={job.id || job.company}>
             <div className="resume-entry-header">
               <strong>{job.company}</strong>{" "}
-              <span className="resume-date">({job.workDate})</span>
+              <span className="resume-date">
+                ({job.workStartDate} - {job.workEndDate})
+              </span>
             </div>
             <div className="resume-entry-title">{job.position}</div>
             <div className="resume-entry-desc">{job.responsibilities}</div>
@@ -28,7 +30,7 @@ function Applicant({ applicant, handleClick }) {
           <div className="resume-entry" key={edu.id || edu.school}>
             <div className="resume-entry-header">
               <strong>{edu.school}</strong>{" "}
-              <span className="resume-date">({edu.schoolDate})</span>
+              <span className="resume-date">({edu.schoolEndDate})</span>
             </div>
             <div className="resume-entry-title">{edu.study}</div>
           </div>

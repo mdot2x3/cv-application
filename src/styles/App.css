@@ -264,3 +264,10 @@ body,
 .edit-btn:hover {
   background: #225ea8;
 }
+
+/* hide edit button when printing */
+@media print {
+  .edit-btn {
+    display: none !important;
+  }
+}
