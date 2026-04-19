@@ -121,9 +121,10 @@ function Form() {
   }
 
   return (
-    <div>
+    <div className="form-container">
       <form>
         <section className="personal-section">
+          <h2>Personal data</h2>
           <Input
             label="Full Name"
             name="fullName"
@@ -143,10 +144,17 @@ function Form() {
             onChange={handleChange}
           />
         </section>
+
         <section className="work-section">
+          <h2>Work Experience</h2>
           {/* render multiple input groups based on current state using map */}
-          {applicant.work.map((job, idx) => (
-            <div key={job.id}>
+
+          {applicant.work.map((job, idx, arr) => (
+            <div
+              // check length of arr to determine if divider line should appear below entry group, only add this class to last entry
+              className={`input-group entry-group${idx === arr.length - 1 ? " last-entry" : ""}`}
+              key={job.id}
+            >
               <Input
                 label="Company Name"
                 name="company"
@@ -164,6 +172,7 @@ function Form() {
                 name="responsibilities"
                 value={job.responsibilities}
                 onChange={(e) => handleWorkChange(job.id, e)}
+                textarea
               />
               <Input
                 label="Date Range"
@@ -173,23 +182,32 @@ function Form() {
               />
               {/* add delete button to all but default first entry */}
               {idx !== 0 && (
-                <button type="button" onClick={() => deleteWork(job.id)}>
-                  --Remove
+                <button
+                  type="button"
+                  className="remove-btn"
+                  onClick={() => deleteWork(job.id)}
+                >
+                  Remove
                 </button>
               )}
             </div>
           ))}
           <div>
-            <button type="button" onClick={addWork}>
-              ++Add More
+            <button type="button" className="add-btn" onClick={addWork}>
+              Add More
             </button>
           </div>
         </section>
 
         <section className="school-section">
+          <h2>Education</h2>
           {/* render multiple input groups based on current state using map */}
-          {applicant.education.map((edu, idx) => (
-            <div key={edu.id}>
+          {applicant.education.map((edu, idx, arr) => (
+            <div
+              // check length of arr to determine if divider line should appear below entry group, only add this class to last entry
+              className={`input-group entry-group${idx === arr.length - 1 ? " last-entry" : ""}`}
+              key={edu.id}
+            >
               <Input
                 label="School Name"
                 name="school"
@@ -210,20 +228,26 @@ function Form() {
               />
               {/* add delete button to all but default first entry */}
               {idx !== 0 && (
-                <button type="button" onClick={() => deleteEducation(edu.id)}>
-                  --Remove
+                <button
+                  type="button"
+                  className="remove-btn"
+                  onClick={() => deleteEducation(edu.id)}
+                >
+                  Remove
                 </button>
               )}
             </div>
           ))}
           <div>
-            <button type="button" onClick={addEducation}>
-              ++Add More
+            <button type="button" className="add-btn" onClick={addEducation}>
+              Add More
             </button>
           </div>
         </section>
       </form>
-      <button onClick={handleClick}>Submit Form</button>
+      <button className="submit-btn" onClick={handleClick}>
+        Submit Form
+      </button>
     </div>
   );
 }

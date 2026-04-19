@@ -1,34 +1,43 @@
 function Applicant({ applicant, handleClick }) {
   return (
-    <div>
-      <h1>{applicant.fullName}</h1>
-      <h3>{applicant.email}</h3>
-      <h3>{applicant.phone}</h3>
+    <div className="resume-container">
+      <div className="resume-header">
+        <h1>{applicant.fullName}</h1>
+        <div className="resume-contact">
+          <span>{applicant.email}</span> | <span>{applicant.phone}</span>
+        </div>
+      </div>
 
-      <section>
+      <section className="resume-section">
         <h2>Work Experience</h2>
         {applicant.work.map((job) => (
-          <div key={job.id}>
-            <p>Company: {job.company}</p>
-            <p>Position: {job.position}</p>
-            <p>Responsibilities: {job.responsibilities}</p>
-            <p>Dates: {job.workDate}</p>
+          <div className="resume-entry" key={job.id || job.company}>
+            <div className="resume-entry-header">
+              <strong>{job.company}</strong>{" "}
+              <span className="resume-date">({job.workDate})</span>
+            </div>
+            <div className="resume-entry-title">{job.position}</div>
+            <div className="resume-entry-desc">{job.responsibilities}</div>
           </div>
         ))}
       </section>
 
-      <section>
+      <section className="resume-section">
         <h2>Education</h2>
         {applicant.education.map((edu) => (
-          <div key={edu.id}>
-            <p>School: {edu.school}</p>
-            <p>Area of Study: {edu.study}</p>
-            <p>Dates: {edu.schoolDate}</p>
+          <div className="resume-entry" key={edu.id || edu.school}>
+            <div className="resume-entry-header">
+              <strong>{edu.school}</strong>{" "}
+              <span className="resume-date">({edu.schoolDate})</span>
+            </div>
+            <div className="resume-entry-title">{edu.study}</div>
           </div>
         ))}
       </section>
 
-      <button onClick={handleClick}>Edit Form</button>
+      <button className="edit-btn" onClick={handleClick}>
+        Edit Form
+      </button>
     </div>
   );
 }
